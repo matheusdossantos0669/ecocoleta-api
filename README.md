@@ -9,7 +9,7 @@
 
 ## 📖 Sobre o projeto
 
-O EcoColeta é uma API REST desenvolvida para facilitar o gerenciamento de pontos de coleta, materiais recicláveis e solicitações de coleta seletiva.
+O EcoColeta é uma aplicação web para gerenciar usuários, pontos de coleta, materiais recicláveis e solicitações de coleta seletiva. A Sprint 1 implementou a API REST em Express com SQLite. A Sprint 2 adicionou a interface em React e Vite, que consulta e grava dados na mesma API.
 
 O projeto foi desenvolvido como atividade acadêmica de Back-end, tendo como base os Objetivos de Desenvolvimento Sustentável (ODS) da Organização das Nações Unidas (ONU).
 
@@ -49,6 +49,7 @@ Desenvolver uma API que permita organizar informações sobre pontos de coleta, 
 |---|---|
 | Node.js | Ambiente de execução |
 | JavaScript | Linguagem de programação |
+| React e Vite | Interface e compilação do Front-End |
 | Express | Desenvolvimento da API REST |
 | SQLite | Banco de dados |
 | Better SQLite3 | Integração com o banco |
@@ -62,7 +63,9 @@ Desenvolver uma API que permita organizar informações sobre pontos de coleta, 
 
 ```text
 ecocoleta-api/
-├── src/
+├── frontend/          # Interface React
+│   └── src/           # Páginas, componentes e integração HTTP
+├── src/               # API Express
 │   ├── database/
 │   │   └── database.js
 │   ├── routes/
@@ -82,7 +85,7 @@ ecocoleta-api/
 
 ### Pré-requisitos
 
-- Node.js compatível com as dependências (recomendado: 22 LTS).
+- Node.js compatível com as dependências (recomendado: 22.12 ou superior na linha 22 LTS).
 - NPM.
 - Git.
 
@@ -101,7 +104,7 @@ cd ecocoleta-api
 ### 3. Instalar as dependências
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 4. Configurar as variáveis de ambiente
@@ -131,6 +134,37 @@ O servidor estará disponível em:
 http://localhost:3000
 
 O banco de dados SQLite será criado automaticamente durante a inicialização da aplicação.
+
+## Interface web da Sprint 2
+
+Com a API em execução, abra um segundo terminal na raiz do repositório:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Abra http://localhost:5173. A interface usa http://localhost:3000 por padrão. Se alterar a porta da API, copie `frontend/.env.example` para `frontend/.env`, ajuste `VITE_API_URL` e reinicie o Vite. A configuração também é usada ao compilar a interface.
+
+| Tela | Operações disponíveis |
+|---|---|
+| Visão geral | Totais dos quatro cadastros, solicitações recentes e contagem por status |
+| Usuários, pontos de coleta e materiais | Listar, cadastrar, editar e excluir |
+| Solicitações | Listar, cadastrar, atualizar status e excluir |
+| Sobre | Apresentação do projeto e relação com o ODS 11 |
+
+### Como verificar a integração
+
+1. Cadastre um usuário com e-mail de teste, um ponto e um material. Edite os três e atualize a página para verificar a persistência.
+2. Crie uma solicitação escolhendo os três registros e informando uma quantidade positiva. Confira a nova solicitação e os totais na visão geral.
+3. Atualize o status da solicitação para **Concluída**. Confira a mudança na lista e na contagem por status.
+4. Tente excluir um registro vinculado e confira a mensagem da API. Exclua a solicitação e depois os registros de teste.
+5. Pare a API, confira a mensagem de conexão na interface, inicie a API e use **Tentar novamente**.
+6. Abra as telas em uma janela estreita e confira a navegação, os formulários e a rolagem horizontal das tabelas.
+
+Na pasta `frontend`, use `npm run build` para compilar a interface e `npm run preview` para conferir a compilação localmente com a API em execução.
+
 
 ## 📚 Endpoints da API
 
@@ -299,10 +333,8 @@ Esta é uma API acadêmica, destinada ao aprendizado e à execução local. Aind
 ## 🔮 Melhorias futuras
 
 - Implementação de autenticação JWT.
-- Desenvolvimento de uma interface web.
 - Integração com mapas e geolocalização.
 - Filtros de busca por cidade e material.
-- Dashboard de indicadores de reciclagem.
 - Notificações de solicitações.
 - Testes automatizados.
 - Hospedagem da API em nuvem.
