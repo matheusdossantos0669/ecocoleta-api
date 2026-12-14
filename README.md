@@ -78,9 +78,7 @@ ecocoleta-api/
 └── README.md
 ```
 
-
 ```
-
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -123,9 +121,6 @@ ecocoleta-api/
 | POST | /solicitacoes | Criar solicitação |
 | PATCH | /solicitacoes/:id | Atualizar status |
 | DELETE | /solicitacoes/:id | Excluir solicitação |
-
-## 🧪 Exemplos de requisições
-
 
 ## 📋 Status das solicitações
 
