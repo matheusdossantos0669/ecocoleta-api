@@ -78,63 +78,9 @@ ecocoleta-api/
 └── README.md
 ```
 
-## ⚙️ Instalação e execução
 
-### Pré-requisitos
-
-- Node.js compatível com as dependências (recomendado: 22 LTS).
-- NPM.
-- Git.
-
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/matheusdossantos0669/ecocoleta-api.git
 ```
 
-### 2. Acessar a pasta
-
-```bash
-cd ecocoleta-api
-```
-
-### 3. Instalar as dependências
-
-```bash
-npm install
-```
-
-### 4. Configurar as variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do projeto:
-
-```env
-PORT=3000
-```
-
-### 5. Executar a aplicação
-
-Modo de desenvolvimento:
-
-```bash
-npm run dev
-```
-
-Modo normal:
-
-```bash
-npm start
-```
-
-O servidor estará disponível em:
-
-http://localhost:3000
-
-O banco de dados SQLite será criado automaticamente durante a inicialização da aplicação.
-
-## 📚 Endpoints da API
-
-### Rota principal
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -180,72 +126,6 @@ O banco de dados SQLite será criado automaticamente durante a inicialização d
 
 ## 🧪 Exemplos de requisições
 
-As requisições POST, PUT e PATCH devem utilizar o cabeçalho:
-
-```text
-Content-Type: application/json
-```
-
-### Cadastrar usuário
-
-POST /usuarios
-
-```json
-{
-  "nome": "Usuario Teste",
-  "email": "usuario@example.com",
-  "telefone": "66900000000"
-}
-```
-
-### Cadastrar ponto de coleta
-
-POST /pontos-coleta
-
-```json
-{
-  "nome": "EcoPonto Central",
-  "endereco": "Rua Principal, 100",
-  "cidade": "Rondonópolis",
-  "responsavel": "Responsavel Teste"
-}
-```
-
-### Cadastrar material
-
-POST /materiais
-
-```json
-{
-  "nome": "Plástico",
-  "descricao": "Garrafas e embalagens plásticas"
-}
-```
-
-### Criar solicitação
-
-POST /solicitacoes
-
-```json
-{
-  "usuario_id": 1,
-  "ponto_id": 1,
-  "material_id": 1,
-  "quantidade": 5
-}
-```
-
-Os IDs informados devem corresponder a registros existentes no banco de dados.
-
-### Atualizar status
-
-PATCH /solicitacoes/1
-
-```json
-{
-  "status": "Concluída"
-}
-```
 
 ## 📋 Status das solicitações
 
