@@ -1,17 +1,4 @@
-
-# ♻️ EcoColeta API
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
-
-## 📖 Sobre o projeto
-
-O EcoColeta é uma API REST desenvolvida para facilitar o gerenciamento de pontos de coleta, materiais recicláveis e solicitações de coleta seletiva.
-
-O projeto foi desenvolvido como atividade acadêmica de Back-end, tendo como base os Objetivos de Desenvolvimento Sustentável (ODS) da Organização das Nações Unidas (ONU).
+# EcoColeta · Sprint 2
 
 ## 🌎 ODS 11 – Cidades e Comunidades Sustentáveis
 
@@ -184,14 +171,20 @@ Esta é uma API acadêmica, destinada ao aprendizado e à execução local. Aind
 
 ## 👨‍💻 Autor
 
-**Matheus dos Santos Silva**
+Se a porta 3001 estiver ocupada, feche a execução anterior ou rode `$env:PORT = '3002'` antes de `npm start`. Abra o endereço exibido no terminal.
 
-GitHub: https://github.com/matheusdossantos0669
+O banco é criado em backend/src/database/ecocoleta.db. Se você já tem cadastros em outra cópia, pare a API daquela cópia e copie esse arquivo para o mesmo caminho nesta versão antes de iniciar. Guarde a cópia anterior.
 
-## 🎓 Finalidade acadêmica
+## Código-fonte
 
-Projeto desenvolvido para a atividade de Back-end — API, com foco no ODS 11: Cidades e Comunidades Sustentáveis.
+- backend/ contém a API, as rotas e o código que inicializa o SQLite.
+- frontend/ contém o código React/Vite, e frontend/dist/ traz a interface pronta para executar.
 
----
+Para recompilar a interface integrada a partir da raiz, use:
 
-♻️ Tecnologia e sustentabilidade para construir cidades melhores.
+```powershell
+npm ci --prefix frontend
+$env:VITE_API_URL = '/'
+npm run build --prefix frontend -- --base ./
+Remove-Item Env:VITE_API_URL
+```

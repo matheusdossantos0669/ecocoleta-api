@@ -41,6 +41,11 @@ app.use(
   swaggerUi.setup(swaggerDocument)
 );
 
+// A versão integrada serve a interface compilada no mesmo endereço da API.
+if (process.env.ECOCOLETA_WEB_DIR) {
+  app.use('/painel', express.static(process.env.ECOCOLETA_WEB_DIR));
+}
+
 // Tratamento de rotas inexistentes
 app.use((req, res) => {
   res.status(404).json({
@@ -51,7 +56,7 @@ app.use((req, res) => {
 // Inicialização do servidor
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+app.listen(PORT, process.env.ECOCOLETA_HOST, () => {
   console.log(`EcoColeta API rodando na porta ${PORT}`);
   console.log(`Swagger: http://localhost:${PORT}/api-docs/`);
 });
